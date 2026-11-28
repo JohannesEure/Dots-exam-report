@@ -93,8 +93,7 @@
                 <h2>Introduction</h2>
 
                 <p class="placeholder-text">
-                    Introduce yourself, your interest in game programming,
-                    and why you chose to investigate Unity DOTS. My favorite genre in gaming has always been the RPG genre, they are the largest, prettiest and most immersive kind of games.
+                    My favorite genre in gaming has always been the RPG genre, they are the largest, prettiest and most immersive kind of games.
                     To me, playing games of other genres, was fun, but after i stopped playing, it was in the past. RPGs were different, playing Minecraft as a kid, it never left my thoughts, when i didn't play i would often talk about the game with my friend, i would think about the game when i was supposed to be doing my homework,
                     and sometimes, i would even dream about the game. It was not only Minecraft, i didn't know what the RPG genre was back then, but when i learned about it, i realised that all of my favorite games were of that genre. 
                     Last year, i played V Rising, it had a big open world, with an incredible amount of objects that responded to the player, almost every tree and every stone could be destroyed, there could be 20 enemies on my monitor at once, and the game looked beautiful.
@@ -122,11 +121,13 @@
                 </div>
 
                 <p class="placeholder-text">
-                    I realise that this question is more so boils down to "how does Unity DOTS work", because it is phrasedd in a way where you would think that the knowing how DOTS work, will make you understand how V Rising works, and that might be the case, but i doubt it will be that simple.
-                    I knew a tiny bit about DOTS before starting, i knew that it used a data oriented design philosophy, only knowing so much changes everything about how i needed to look at this question, because almost everything i have encountered in terms of programming and game development has been object oriented.
-                    In object oriented programming, there is not one correct way to write code, there is not one correct variable for every situation, every problem has many solutions, and i knew that if i was going to research object oriented design, that would be way too broad. Data oriented design is therefore also too broad, because as a design philosophy, it is very different, but still capable of achieving the same result.
-                    Games can be made fully Data oriented, and i have tried it before in SDL3 with C++. That is why i wanted to more so focus in on V Rising, and how they are using DOTS, i want to know if it has helped them with performance, and in that case, how?
-                    To understand how V Rising does it, i wanted to set up a project that i thought would benefit from a data oriented design, but i also did this project, so that i could learn more about interesting ways to optimize a game, and actually see with my own eyes, not just hear say, if DOTS really can make a performance difference.
+                    I realise that this question might boil down to understanding how Unity DOTS works, because it is phrased in a way that suggests knowing how DOTS works will explain how V Rising works. That might be the case, but I doubt it is that simple.
+
+                    I knew a little bit about DOTS before starting. I knew it used a data-oriented design philosophy, and even that small amount of knowledge changed how I approached the question. Almost everything I had encountered in programming and game development had been object-oriented.
+
+                    Object-oriented and data-oriented design can both achieve the same results, but they approach the organisation and processing of data differently. I have experimented with data-oriented programming before in C++ using SDL3, but understanding how it can be applied to a larger game is a different challenge.
+
+                    That is why I wanted to focus on V Rising and investigate how DOTS might be used to help with performance. To explore this, I wanted to create a project that could benefit from data-oriented design. I also wanted to learn about optimisation techniques through practical experimentation and see for myself whether DOTS could make a measurable performance difference.
                     
                 </p>
             </section>
@@ -136,8 +137,15 @@
                 <h2>Research</h2>
 
                 <p class="placeholder-text">
-                     DOTS stands for Data Oriented Technology Stack, it consists of ECS, Job and Burst, of which ECS is itself split into Entity Component System. ECS is the data oriented part of DOTS, it replaces gameobjects with entities, which are made of a component holding data, and a system that runs logic through a query. Every entity that holds the components matching the query gets the logic on that system applied to it.
-                    The Job system is a way to run the system queries while utilising more than one thread on the CPU, Multithreading exists outside of Jobs as well, but the job system is a safe way to do multithreading, that limits you to only use direct data types, no pointers, no classes. This makes it easier not to create hard to solve bugs, that multithreading usually comes with. The job system manages this because it works with the ECS system, so the entities exists next to eachother in memory, and become easier to manipulate while dividing up the work for different threads.
+                     DOTS stands for Data-Oriented Technology Stack. It includes several technologies, with ECS, the Job System and the Burst Compiler being three important parts of the approach.
+
+                    ECS stands for Entity Component System. Instead of organising game objects around objects that contain both data and behaviour, ECS separates entities, components and systems. An entity is an identifier, components hold data, and systems process that data. Systems use queries to find entities that have the required components, allowing the same logic to be applied to many entities.
+
+                    The Job System allows work to be scheduled for execution across CPU threads. ECS systems can schedule jobs that process entity data in parallel, allowing suitable workloads to make use of multiple CPU cores. Multithreading is possible without the Job System as well, but Unity's Job System provides safety mechanisms and restrictions that help prevent common problems associated with concurrent access to data. Jobs generally operate on unmanaged data and supported native containers rather than arbitrary managed objects.
+
+                    ECS also organises component data into chunks based on the entities' component layouts, with data for each component type stored contiguously within a chunk. This can improve cache efficiency when processing many entities with similar component layouts. Combined with parallel jobs, this can make large-scale data processing more efficient.
+
+                    The Burst Compiler complements this approach by compiling compatible C# code into highly optimised native machine code. It can improve the performance of suitable workloads, although the actual gains depend on the code and the task being performed.
                 </p>
 
                 <div class="info-card">
