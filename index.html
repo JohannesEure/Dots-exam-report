@@ -136,8 +136,8 @@
                 <h2>Research</h2>
 
                 <p class="placeholder-text">
-                    Document your research into Unity DOTS, ECS,
-                    the Job System, Burst, and V Rising.
+                     DOTS stands for Data Oriented Technology Stack, it consists of ECS, Job and Burst, of which ECS is itself split into Entity Component System. ECS is the data oriented part of DOTS, it replaces gameobjects with entities, which are made of a component holding data, and a system that runs logic through a query. Every entity that holds the components matching the query gets the logic on that system applied to it.
+                    The Job system is a way to run the system queries while utilising more than one thread on the CPU, Multithreading exists outside of Jobs as well, but the job system is a safe way to do multithreading, that limits you to only use direct data types, no pointers, no classes. This makes it easier not to create hard to solve bugs, that multithreading usually comes with. The job system manages this because it works with the ECS system, so the entities exists next to eachother in memory, and become easier to manipulate while dividing up the work for different threads.
                 </p>
 
                 <div class="info-card">
@@ -189,14 +189,17 @@
                 <p class="placeholder-text">
                     Present your completed prototype, tutorial demo,
                     observations, and the results of your investigation.
+                    The end result was, not what i expected, i had two meaningfull experiments by the end, it was not the same experiment as i worked on from the beginning, but it gave me the knowledge i hope to learn, and left a few things up to interpretation.
+                    Firstly, the conveyor, it had 115 units and 104 items on it at the same time. With entities, this simulation ran at 40fps. I made a change to it so the item system didn't need to communicate with a grid gameobject, and instead just read the data that the grid held. this improved FPS to 170. I don't yet know how the same simulation would look with purely gameobjects, but i will have that data soon...
+                    When i added multithreading and burst, the result did not change, i was suprised by this result, it went against my expectations, and i don't know why it didn't benefit on an observable level from these systems, but it served as a very important lesson on DOTS, that there are many factors affecting every part of a game, my guess is that the single thread and compilation times were not the bottleneck, so even if it did make the CPU work more efficient, perchance it was not the CPU that held the fps back.
+                    I decided to create a second test, a demo based on Code Monkeys DOTS tutorial. It featured 10thousand units moving towards a single point. Every unit had a rigidbody component and used physics movement. The results looked like this:
                 </p>
 
                 <h3>DOTS performance demonstration</h3>
 
                 <p>
-                    In a separate scene based on a Code Monkey tutorial,
-                    I tested three configurations with approximately
-                    6,000 units.
+                    In a separate scene based with approximately
+                    10,000 units.
                 </p>
 
                 <div class="performance-grid">
@@ -220,9 +223,10 @@
                 </div>
 
                 <p class="note">
-                    Preliminary results from my own tutorial scene.
                     These measurements describe this specific setup and
-                    are not a general performance guarantee.
+                    are widely different from the previous test. So it shows once again that there are so many factors going into games and their performance, DOTS can have massive benefits, or it does no difference. There are scenarios where it is a detrimental part of keeping the game running smoothly, but not always.
+                    My guess again is the bottlenecking, this time the CPU was the one that needed to pull the weight, and in this scenario with 10thousand units, the weight on the CPU was likely higher than on the GPU and Memory, therefore, impplementing Jobs, that lets you use more processor power, the processor could therefore do more and lowering the amount of time spent per frame, in theory anyways.
+                    
                 </p>
 
                 <figure class="report-figure">
