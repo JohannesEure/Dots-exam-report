@@ -1,18 +1,253 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11121a">
     <title>Unity DOTS — Exam Report</title>
+    <meta name="description" content="An investigation into Unity DOTS, entity performance, and data-oriented game programming.">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <main>
-        <h1>Unity DOTS</h1>
-        <p>Exam report — Game Developer, YRGO</p>
 
-        <h2>Research question</h2>
-        <p>How does V Rising handle its large entity count through Unity DOTS?</p>
-    </main>
+<body>
+    <header class="site-header">
+        <a class="site-logo" href="#top">
+            JOHANNES EURE<span>.</span>
+        </a>
+        <span class="header-label">YRGO · EXAM PROJECT · 2026</span>
+    </header>
+
+    <div class="page-layout" id="top">
+
+        <aside class="sidebar">
+            <div class="sidebar-heading">
+                <span class="eyebrow">EXAM REPORT</span>
+                <h2>Unity DOTS</h2>
+            </div>
+
+            <nav class="section-nav" aria-label="Report sections">
+                <a href="#inledning" class="nav-link active">
+                    <span class="nav-number">01</span>
+                    Inledning
+                </a>
+                <a href="#fragestallning" class="nav-link">
+                    <span class="nav-number">02</span>
+                    Frågeställning
+                </a>
+                <a href="#research" class="nav-link">
+                    <span class="nav-number">03</span>
+                    Research
+                </a>
+                <a href="#kunskapsformedling" class="nav-link">
+                    <span class="nav-number">04</span>
+                    Kunskapsförmedling
+                </a>
+                <a href="#redovisning" class="nav-link">
+                    <span class="nav-number">05</span>
+                    Redovisning
+                </a>
+                <a href="#reflektion" class="nav-link">
+                    <span class="nav-number">06</span>
+                    Reflektion
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>GAME DEVELOPER</span>
+                <span>YRGO · 2026</span>
+            </div>
+        </aside>
+
+        <main class="report-content">
+
+            <section class="report-hero">
+                <span class="eyebrow">GAME PROGRAMMING · RESEARCH PROJECT</span>
+
+                <h1>Unity <span>DOTS</span></h1>
+
+                <p class="hero-subtitle">
+                    Investigating how data-oriented programming can help
+                    games handle large numbers of entities.
+                </p>
+
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">AUTHOR</span>
+                        <span class="meta-value">Johannes Eure</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">PROGRAM</span>
+                        <span class="meta-value">Game Developer · YRGO</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">YEAR</span>
+                        <span class="meta-value">2026</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="table-of-contents">
+                <span class="eyebrow">CONTENTS</span>
+                <h2>Report overview</h2>
+
+                <div class="contents-grid">
+                    <a href="#inledning"><span>01</span> Inledning</a>
+                    <a href="#fragestallning"><span>02</span> Frågeställning</a>
+                    <a href="#research"><span>03</span> Research</a>
+                    <a href="#kunskapsformedling"><span>04</span> Kunskapsförmedling</a>
+                    <a href="#redovisning"><span>05</span> Redovisning</a>
+                    <a href="#reflektion"><span>06</span> Reflektion</a>
+                </div>
+            </section>
+
+            <section class="report-section" id="inledning">
+                <span class="section-kicker">01 / INTRODUCTION</span>
+                <h2>Inledning</h2>
+
+                <p class="placeholder-text">
+                    Introduce yourself, your interest in game programming,
+                    and why you chose to investigate Unity DOTS.
+                </p>
+
+                <p class="placeholder-text">
+                    Explain why handling large numbers of entities is an
+                    interesting problem in game development.
+                </p>
+            </section>
+
+            <section class="report-section" id="fragestallning">
+                <span class="section-kicker">02 / RESEARCH QUESTION</span>
+                <h2>Frågeställning</h2>
+
+                <div class="question-card">
+                    <span class="eyebrow">RESEARCH QUESTION</span>
+                    <p>
+                        How does V Rising handle its large entity count
+                        through Unity DOTS?
+                    </p>
+                </div>
+
+                <p class="placeholder-text">
+                    Explain what the question means, why you chose it,
+                    and what you can realistically investigate.
+                </p>
+            </section>
+
+            <section class="report-section" id="research">
+                <span class="section-kicker">03 / RESEARCH</span>
+                <h2>Research</h2>
+
+                <p class="placeholder-text">
+                    Document your research into Unity DOTS, ECS,
+                    the Job System, Burst, and V Rising.
+                </p>
+
+                <div class="info-card">
+                    <h3>Research notes</h3>
+                    <ul>
+                        <li>Unity's data-oriented architecture</li>
+                        <li>Jobs and parallel processing</li>
+                        <li>Burst compilation</li>
+                        <li>Available information about V Rising</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="report-section" id="kunskapsformedling">
+                <span class="section-kicker">04 / PROCESS</span>
+                <h2>Kunskapsförmedling</h2>
+
+                <p class="placeholder-text">
+                    Explain how you approached the project, what you
+                    implemented, what you learned, and what challenges
+                    you encountered.
+                </p>
+
+                <figure class="report-figure">
+                    <div class="media-placeholder">
+                        <span>PROJECT SCREENSHOT</span>
+                        <span>Add an image from your conveyor prototype</span>
+                    </div>
+                    <figcaption>
+                        The conveyor prototype used to explore game systems
+                        and the transition toward ECS-based data.
+                    </figcaption>
+                </figure>
+            </section>
+
+            <section class="report-section" id="redovisning">
+                <span class="section-kicker">05 / RESULTS</span>
+                <h2>Redovisning</h2>
+
+                <p class="placeholder-text">
+                    Present your completed prototype, tutorial demo,
+                    observations, and the results of your investigation.
+                </p>
+
+                <h3>DOTS performance demonstration</h3>
+
+                <p>
+                    In a separate scene based on a Code Monkey tutorial,
+                    I tested three configurations with approximately
+                    6,000 units.
+                </p>
+
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <span class="meta-label">ECS ONLY</span>
+                        <strong>0.8 <small>FPS</small></strong>
+                        <span>Without Jobs or Burst</span>
+                    </div>
+
+                    <div class="performance-card">
+                        <span class="meta-label">ECS + JOBS</span>
+                        <strong>~3 <small>FPS</small></strong>
+                        <span>Without Burst</span>
+                    </div>
+
+                    <div class="performance-card highlight-card">
+                        <span class="meta-label">JOBS + BURST</span>
+                        <strong>~140 <small>FPS</small></strong>
+                        <span>Both enabled</span>
+                    </div>
+                </div>
+
+                <p class="note">
+                    Preliminary results from my own tutorial scene.
+                    These measurements describe this specific setup and
+                    are not a general performance guarantee.
+                </p>
+
+                <figure class="report-figure">
+                    <div class="media-placeholder">
+                        <span>BENCHMARK SCREENSHOTS</span>
+                        <span>Replace with your recorded FPS evidence</span>
+                    </div>
+                    <figcaption>
+                        Comparison of the three configurations with
+                        approximately 6,000 units.
+                    </figcaption>
+                </figure>
+            </section>
+
+            <section class="report-section" id="reflektion">
+                <span class="section-kicker">06 / REFLECTION</span>
+                <h2>Reflektion</h2>
+
+                <p class="placeholder-text">
+                    Reflect on what you learned, what remains uncertain,
+                    what you would change if starting again, and how
+                    your findings relate to the original question.
+                </p>
+            </section>
+
+            <footer class="report-footer">
+                <span>JOHANNES EURE · YRGO</span>
+                <a href="#top">Back to top ↑</a>
+            </footer>
+
+        </main>
+    </div>
 </body>
 </html>
