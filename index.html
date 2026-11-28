@@ -101,12 +101,11 @@
                     I felt more immersed than ever while playing it, i almost couldn't believe how fast time moved while i was playing this game, how much fun i was having and i didn't fully understand why, because i wasn't obvious to me at the time, that having that many interactable objects in such a big world was a difficult thing to create.
                     A game like this should have made my computer feel dizzy, and yet i always had around 130 frames, but more than that, i don't remember the game ever once stutter. I wanted to know how Stunlock Studios, the studio behind V Rising, could create such a big and beautiful world that felt seamless.
                     That is why i decided to do some research, and i found out that Stunlock took performance very seriously, they took advantage of many techniques to optimise their game, most of them i still don't know much about, like precompiling shaders, and lowering draw calls.
-                    I had 2 months to learn more about their optimisation, so i couldn't deep dive into every technique they used, so i chose to go for their most integral one, Unity DOTS. I chose DOTS because it was the most likely explanation to how they can have 160thousand interactable objects in their game.
+                    I had 2 months to learn more about their optimisation, so i couldn't deep dive into every technique they used, so i chose to go for their most integral one, Unity DOTS. I chose to investigate Unity DOTS because I wanted to understand how data-oriented programming could help a game handle large numbers of entities, and whether it could help explain some of the performance challenges involved in creating a game like V Rising.
                 </p>
 
                 <p class="placeholder-text">
-                    Explain why handling large numbers of entities is an
-                    interesting problem in game development.
+                    
                 </p>
             </section>
 
@@ -123,8 +122,12 @@
                 </div>
 
                 <p class="placeholder-text">
-                    Explain what the question means, why you chose it,
-                    and what you can realistically investigate.
+                    I realise that this question is more so boils down to "how does Unity DOTS work", because it is phrasedd in a way where you would think that the knowing how DOTS work, will make you understand how V Rising works, and that might be the case, but i doubt it will be that simple.
+                    I knew a tiny bit about DOTS before starting, i knew that it used a data oriented design philosophy, only knowing so much changes everything about how i needed to look at this question, because almost everything i have encountered in terms of programming and game development has been object oriented.
+                    In object oriented programming, there is not one correct way to write code, there is not one correct variable for every situation, every problem has many solutions, and i knew that if i was going to research object oriented design, that would be way too broad. Data oriented design is therefore also too broad, because as a design philosophy, it is very different, but still capable of achieving the same result.
+                    Games can be made fully Data oriented, and i have tried it before in SDL3 with C++. That is why i wanted to more so focus in on V Rising, and how they are using DOTS, i want to know if it has helped them with performance, and in that case, how?
+                    To understand how V Rising does it, i wanted to set up a project that i thought would benefit from a data oriented design, but i also did this project, so that i could learn more about interesting ways to optimize a game, and actually see with my own eyes, not just hear say, if DOTS really can make a performance difference.
+                    
                 </p>
             </section>
 
