@@ -671,3 +671,95 @@ img {
     }
 }
 
+
+/* =====================================
+   VISUAL REFINEMENTS
+===================================== */
+
+/* Softer links: no default blue */
+a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Cleaner, more compact introduction */
+.report-hero {
+    padding: 72px 0 42px;
+}
+
+.report-hero h1 {
+    margin: 12px 0 18px;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+}
+
+.hero-subtitle {
+    max-width: 580px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin-top: 30px;
+    padding-top: 22px;
+}
+
+.meta-value {
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+/* Subtle separation between report paragraphs */
+.report-section p {
+    line-height: 1.85;
+}
+
+.report-section p + p {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(52 51 68 / 65%);
+}
+
+/* Keep question cards and captions tidy */
+.question-card p,
+.note {
+    border-top: none;
+}
+
+.report-figure figcaption {
+    padding-top: 0;
+    border-top: none;
+}
+
+/* Less prominent contents links */
+.contents-grid a {
+    color: var(--muted);
+}
+
+.contents-grid a:hover {
+    background: var(--surface);
+    border-color: var(--accent-strong);
+    color: var(--text);
+}
+
+/* Purple marker for the active sidebar section */
+.nav-link.active {
+    color: var(--text);
+    background: var(--surface);
+    box-shadow: inset 2px 0 0 var(--accent);
+}
+
