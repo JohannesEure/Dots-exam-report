@@ -146,6 +146,18 @@
                     ECS also organises component data into chunks based on the entities' component layouts, with data for each component type stored contiguously within a chunk. This can improve cache efficiency when processing many entities with similar component layouts. Combined with parallel jobs, this can make large-scale data processing more efficient.
 
                     The Burst Compiler complements this approach by compiling compatible C# code into highly optimised native machine code. It can improve the performance of suitable workloads, although the actual gains depend on the code and the task being performed.
+
+                    V Rising used ECS for most parts of their game, every enemy and every object the player could interact with, which was mostly destructable objects. They did this, while keeping some other part as normal monobehaviour gameobjects, a general rule i found looking at what was DOTS and what wasn't in their architecture, was looking at the server, if the server needed to update it, like for example a tree getting destroyed, then that tree was an entity, while stuff like UI could remain gameobjects.
+
+                    In an interview between Unity Developers and two Stunlock Studios programmers, that you can find on Unity's webpage. The two programmers, Rasmus Höök and Fredrik Haraldsson, explained how their DOTS workflow was impacted by the technology being experimental. They chose to work with the DOTS source code themselves, fixing bugs, making futher optimisation and changing the physics system, making their version of Unity DOTS, a bit different then the version publicly available.
+
+                    On the interview website, it is stated that V Rising "Streamed and rendered more than 160,000 interactable objects in real-time" this number is very intriguing, being the highest number in the list of V Rising acomplishments on this website, with other numbers being lumped together in one bullet point "Managed 21,000 baked prefabs, 450 baked subscenes, 1,600 ECS systems, and 2,700 particle systems". 
+
+                    This comparison puts a huge emphasis on the 160,000 number, and upon further investigation, if using this number to get a metric on DOTS capabilities, and answering the question of how V Rising handles many entities using DOTS, then this number is not a good representation. DOTS is in theory one of the main reasons why V Rising can have that many entities, but they used a lot of other techniques as well.
+
+                    V Rising is capable of handling 160,000 interactable gameobjects in real time, but the ability to render them in real-time is a simplification. They don't render them all at the same time, but instead uses subscenes, SubScenes allow entity content to be baked and loaded separately, making it possible to load and unload different parts of the world as needed, this is how V Rising only renders what is near the player, by loading and unloading subscenes. This works great with the perspective of the player, since V Rising uses a semi top down third person view, meaning that the camera is always showing the environment from above, that way, the player can normally not see the entities being loaded. 
+
+                    In cases where the player can see further away, through changing the perspective, or using the different beast transformations in the game, they use the HDRP volumetric fog to hide far away unloaded objects.
                 </p>
 
                 <div class="info-card">
