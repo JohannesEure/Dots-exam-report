@@ -254,9 +254,20 @@
                 <h2>Introspection</h2>
 
                 <p class="placeholder-text">
-                    Reflect on what you learned, what remains uncertain,
-                    what you would change if starting again, and how
-                    your findings relate to the original question.
+                     Well...this project definetly didn't go as planned, I thought i would understand how to use DOTS, just as well as OOP at this point, but 2 months in and i still have barely touched the surface.
+                    That isn't a bad thing though, this wasn't me overestimating myself, it was me underestimating DOTS, and i am happy, since now i know that it isn't just a tool, it is a whole new way of programming and design. This make it obviously way harder to learn, but that goes only for building big systems around it, or designing a whole game with it, but if you a relatively closed off system, you can get away with only knowing the basics, and then if you use it in those scenarios you can include very cool features, without diving into the data oriented rabbithole.
+                    An example i can think of where this is the case, would be building a system where birds fly around in the sky, in a big flock, they would not need to be deeply entwined in the major systems of the game, but still use DOTS.
+
+                    (how my findings relate to the original question.)
+                    In term of what i have learned from this project, it can be divided up, with DOTS on one side, and alot of other mixed stuff on the otherside. With DOTS, i feel confident pretty confident in knowing how it can improve performance, not just that it can. I know how an entity is made, with a monobehavior authoring/baker class as a way of accesing data in the unity inspector, a component struct that holds an entities data, and a system struct that holds behavior. I learned off the ways you need to adapt when communicating data between different entities and classes, even tho i still have alot to learn when this data becomes more complicated and i still forget sometimes that whenever i am referring to a system struct from a class, the struct is just a copy, not a reference. I know how the basics of how to use the job system and burst compiling together. 
+                    I wouldn't call myself a data oriented programming wizard just yet, but I do feel confident in explaining DOTS to someone else, how it optimizes games for CPU performance, and in which circumastances I would adIvice someone to use it.
+                    
+                    Regarding stuff outside of DOTS, I have learned a way to make a grid based building system, a way to make conveyor belts work, a way to make a shop system and more. Among those, even some stuff that is not programming related, like creating textures and materials. Utilizing normalmaps and even creating mask maps, which is a more optimized version of an ambient occlusion map, metallic map, detail map and smoothness map. combined into one texture. I also made a shader that can use the texture heightmap for parllax occlusion, basically faking depth. The material stuff, is not a way to save performance, but using those textures that fake details, would save alot more performance than modelling that detail. 
+
+                    If I got to do this project from the beginning again, I would not try to build so many object oriented systems, and then try to convert them. Converting to DOTS is extremely difficult when you have many intertwined systems.
+                    I would have started from the ground up if i could do it again, then i think i could have learned more about DOTS, i would probably not have learned as much about all the other stufff, but i could have had more time for evolving the conveyor system with DOTS in mind, making both the conveyor tiles and the items into ECS. 
+                    I might have also seen a real performance difference in the conveyor system when applying the burst and job system, or find out why there is no performance difference.
+                    
                 </p>
             </section>
 
