@@ -202,7 +202,7 @@
 
                     I therefore changed my approach and rebuilt parts of the grid system to make its data accessible to ECS. Instead of relying on the original GameObject-based grid, I created a new system that translated the conveyor data into formats that ECS could work with, such as int2 for grid coordinates and float3 for directions and positions, rather than Unity's Vector2Int and Vector3 types.
 
-                    <figure class="report-figure"><img src="images/ecs-grid.png" alt="The updated grid system and its ECS-readable data"></figure>
+                    <figure class="report-figure"><img src="images/ecsGrid.png" alt="The updated grid system and its ECS-readable data"></figure>
 
                     This gave me a way to connect the conveyor grid to the ECS implementation, but the items themselves still needed more work. Their movement and other functionality were closely tied to the original object-oriented setup, and I didn't have enough time to complete the conversion as I had originally planned. I explain the reasons for this in more detail in the introspection section.
 
@@ -210,7 +210,7 @@
 
                     In this demonstration, 6,000 units would move using PhysicsVelocity.Linear towards wherever the player clicked on the screen. To compare this, I also made an OOP version that moved using methods as similar as I could get them, using Rigidbody.linearVelocity. This version only moved the units to the right, which was okay since calculating the movement direction had a negligible performance cost in both versions.
 
-                    <figure class="report-figure"><img src="images/dots-demo.gif" alt="The DOTS demonstration with thousands of moving units"></figure>
+                    <figure class="report-figure"><img src="images/6kUnits.png" alt="The DOTS demonstration with thousands of moving units"></figure>
 
                     I also made a similar test with closer to 12,000 units to test ECS versus ECS + Jobs + Burst.
 
