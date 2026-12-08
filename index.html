@@ -176,25 +176,45 @@
                 <h2>Process</h2>
 
                 <p class="placeholder-text">
-                    There are 3 main ways to develop a new skill, or learn something. One is to start from the basics, ground up, learn each step of the way, bit by bit, until you understand the subject as a whole. I would recommend this approach in most scenerios. The other way is top down.
-                    To learn something from the top down, you try to reverse engineer a fully working example, the advantage is getting a glimpse at all of the puzzle pieces, while the downside is that you might get overwhelmed.
-                    The third way which is the one i chose, is my favorite way of learning. Taking something you are already familiar with, and using that knowledge to better understand what it is you are trying to learn. So i tried converting a normal object oriented project into a DOTS one, piece by piece.
-                    My plan was to build a small game, the way i know how to do it best. Then after that, i would change it into an ECS system.
-                    My game idea was a balatro style rougelike, where you lead items through a conveyor belt and through different machines. The machines would temper with the items change their values and modifiers, at the end of the conveyor belt, they would get sold for currency. You would get 3 rounds where a limited amount of items would go through the belt, after those 3 rounds you had to reach a quota to move on to the next 3 rounds.
+                    There are 3 main ways to develop a new skill, or learn something. One is to start from the basics, from the ground up, learning each step of the way, bit by bit, until you understand the subject as a whole. I would recommend this approach in most scenarios. The other way is top-down.
+
+                    To learn something from the top down, you try to reverse-engineer a fully working example. The advantage is getting a glimpse of all the puzzle pieces, while the downside is that you might get overwhelmed.
+
+                    The third way, which is the one I chose, is my favourite way of learning: taking something you are already familiar with and using that knowledge to better understand what it is you are trying to learn. So, I tried converting a normal object-oriented project into a DOTS one, piece by piece.
+
+                    My plan was to build a small game the way I know how to do it best. Then, after that, I would change it into an ECS system.
+
+                    My game idea was a Balatro-style roguelike, where you lead items along a conveyor belt and through different machines. The machines would tamper with the items, changing their values and modifiers. At the end of the conveyor belt, they would be sold for currency. You would get 3 rounds where a limited amount of items would go through the belt. After those 3 rounds, you had to reach a quota to move on to the next 3 rounds.
+
                     To help with that, the player could spend another currency they get every round to buy conveyor tiles and abilities that help the player reach their quota.
-                    
-                    I started out with some arrows, as placeholder conveyorbelts, and some sprites. I created a logical grid, that would know about all of the conveyors and acts as a central manager for the game. The items would then get spawned at a spawner and land on the belt, where they would ask the grid, which conveyor tile am i currently on, and which direction is it pointing. The grid would give that information and then the item would move 1 grid unit in that direction, before asking again, until the item reached the sellpoint, where it would get sold and the player would get a certain amount of currency depending on different factors.
-                    I wanted the items to be the main thing i would focus on converting through DOTS, since there would be many of them. I also wanted them to hold some data that could be changed at runtime. The idea was to make more complicated entities, to more so match the entities in V Rising, by having more logic then just moving.
-                    I realised at this point that my setup for the DOTS conversion had taken too much of my given time, i had learned alot at this point. A way to make a shop system, a conveyor system and i had even learnt a few things about making the game look better via materials that fake depth, but none of it was DOTS, so at this point it was really about time to start the conversion.
+
+                    <figure class="report-figure"><img src="images/prototype.png" alt="Early version of the conveyor game prototype"></figure>
+
+                    I started out with some arrows as placeholder conveyor belts, and some sprites. I created a logical grid that would know about all of the conveyors and act as a central manager for the game. The items would then spawn at a spawner and land on the belt, where they would ask the grid, "Which conveyor tile am I currently on, and which direction is it pointing?" The grid would give that information, and then the item would move 1 grid unit in that direction before asking again, until the item reached the sell point, where it would be sold and the player would get a certain amount of currency depending on different factors.
+
+                    <figure class="report-figure"><img src="images/conveyor.gif" alt="Items moving along the conveyor belt system"></figure>
+
+                    I wanted the items to be the main thing I would focus on converting through DOTS, since there would be many of them. I also wanted them to hold some data that could be changed at runtime. The idea was to make more complicated entities, to more closely match the entities in V Rising, by having more logic than just moving.
+
+                    I realised at this point that my setup for the DOTS conversion had taken too much of my given time. I had learned a lot at this point: how to make a shop system, a conveyor system, and even a few things about making the game look better via materials that fake depth. But none of it was DOTS, so at this point, it was really time to start the conversion.
+
                     When I finally started converting the items to DOTS, I ran into a problem. The items were built around the existing grid and spawner, and relied on them for information about where to move and what to do. Simply converting the items into entities would mean losing access to parts of the system they depended on. I realised that converting individual objects wasn't enough; I also had to consider how they communicated with the rest of the game.
 
                     I therefore changed my approach and rebuilt parts of the grid system to make its data accessible to ECS. Instead of relying on the original GameObject-based grid, I created a new system that translated the conveyor data into formats that ECS could work with, such as int2 for grid coordinates and float3 for directions and positions, rather than Unity's Vector2Int and Vector3 types.
 
+                    <figure class="report-figure"><img src="images/ecs-grid.png" alt="The updated grid system and its ECS-readable data"></figure>
+
                     This gave me a way to connect the conveyor grid to the ECS implementation, but the items themselves still needed more work. Their movement and other functionality were closely tied to the original object-oriented setup, and I didn't have enough time to complete the conversion as I had originally planned. I explain the reasons for this in more detail in the introspection section.
 
-                    With the time I had left, I focused on getting a basic version of the conveyor simulation working with ECS and investigate its performance. I also wanted to explore DOTS in a setup that was designed for it from the beginning, rather than converted from an existing project. My method to learning something new didn't really work out with DOTS so i instead decided to create a separate demonstration with 6000 units, which I used to investigate the difference between DOTS and OOP. The DOTS setup was created with the help of 7 hour long Code Monkey tutorial. 
-                    Where 6000 units would move with physicsVelocity.linear to where the player clicked on the screen. To compare this i also made an OOP version that moves with as similiar methods as i could get, which was rigidbody.linearvelocity, this version only moves the units to the right, which was okay since getting the move direction had a neglible performance cost in both versions. I also made a similiar test but with closer to 12 thousand units, to test ECS VS ECS + JOBS + Burst. 
-                    With this DOTS practice, learning from the bottom up, i could also finish my conveyor test, even if it wasn't the full game i was planning to convert.
+                    With the time I had left, I focused on getting a basic version of the conveyor simulation working with ECS and investigating its performance. I also wanted to explore DOTS in a setup that was designed for it from the beginning, rather than converted from an existing project. My method of learning something new didn't really work out with DOTS, so I instead decided to create a separate demonstration with 6,000 units, which I used to investigate the differences between DOTS and OOP. The DOTS setup was created with the help of Code Monkey's 7-hour tutorial.
+
+                    In this demonstration, 6,000 units would move using PhysicsVelocity.Linear towards wherever the player clicked on the screen. To compare this, I also made an OOP version that moved using methods as similar as I could get them, using Rigidbody.linearVelocity. This version only moved the units to the right, which was okay since calculating the movement direction had a negligible performance cost in both versions.
+
+                    <figure class="report-figure"><img src="images/dots-demo.gif" alt="The DOTS demonstration with thousands of moving units"></figure>
+
+                    I also made a similar test with closer to 12,000 units to test ECS versus ECS + Jobs + Burst.
+
+                    With this DOTS practice, learning from the bottom up, I could also finish my conveyor test, even if it wasn't the full game I was planning to convert.
                 </p>
 
                 <figure class="report-figure">
