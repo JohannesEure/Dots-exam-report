@@ -176,18 +176,25 @@
                 <h2>Process</h2>
 
                 <p class="placeholder-text">
-                    Explain how you approached the project, what you
-                    implemented, what you learned, and what challenges
-                    you encountered. There are 2 main ways to develop a new skill, or learn something. One is to start from the basics, ground up, learn each step of the way, bit by bit, until you understand the subject as a whole. I would recommend this approach in most scenerios. The other way is top down.
+                    There are 3 main ways to develop a new skill, or learn something. One is to start from the basics, ground up, learn each step of the way, bit by bit, until you understand the subject as a whole. I would recommend this approach in most scenerios. The other way is top down.
                     To learn something from the top down, you try to reverse engineer a fully working example, the advantage is getting a glimpse at all of the puzzle pieces, while the downside is that you might get overwhelmed.
-                    I didn't really choose any of these 2, or maybe a hybrid of both. My plan was to build a small game, the way i know how to do it best, object oriented. Then after that, i would change the already working game, into data oriented.
-                    My game idea was a balatro style rougelike, where you built conveyor belts to lead items through different machines that would temper with them and change their value, at the end of the conveyor belt, they would get sold for currency, and you needed to reach a quota to move on to and not lose.
-                    I started out with some arrows, as placeholder conveyorbelts, and some sprites. I created a logical grid, that would know about all of the conveyors and acts as a central manager for the game. The items would then get spawned at a spawner and land on the belt, where they would ask the grid, whhich conveyor tile am i currently on, and which direction is it pointing. The grid would give that information and then the item would move 1 grid unit in that direction, before asking again, until the item reached the sellpoint, where it would get sold and the player would get a certain amount of currency depending on different factors.
-                    I wanted the items to be the main thing i would focus on converting through DOTS, since there would be many of them. I also wanted them to hold some data, that could also be changed, so i made a shop for abilities that change the value and behaviour of different items. The idea was to make more complicated entities, to more so match the entities in V Rising, by having more logic then just moving.
-                    I realised at this point that my setup for the DOTS conversion had taken too much of my given time, i had learned alot at this point. A way to make a shops system, a conveyor system and i had even learnt a few things about making the game look better via materials that fake depth, but none of it was DOTS, so at this point it was really about time to start the conversion.
-                    It was time to start converting the items, so i tried, and it didn't work, because the items were reliant on the grid, and the spawner, to convert them would be to lose their movement capabilties, and their other data. I realised that i needed to change my approach, so i started over, and built a new grid system, that converts its own conveyor data to ECS readable variables, int2 and float3 for coordinate and direction, instead of vector2int and vector3.
-                    The items needed a massive overhaul themselves, unfortunately i didn't have time to go with my original plan for conversion, a more detailed explanation of why can be found at the introspection section.
-                    In the last week i focused on making the conveyor work at the very least with ECS, and i also made another quick demo that was built ground up for DOTS, where 10000 units would be controlled by the player at the same time.
+                    The third way which is the one i chose, is my favorite way of learning. Taking something you are already familiar with, and using that knowledge to better understand what it is you are trying to learn. So i tried converting a normal object oriented project into a DOTS one, piece by piece.
+                    My plan was to build a small game, the way i know how to do it best. Then after that, i would change it into an ECS system.
+                    My game idea was a balatro style rougelike, where you lead items through a conveyor belt and through different machines. The machines would temper with the items change their values and modifiers, at the end of the conveyor belt, they would get sold for currency. You would get 3 rounds where a limited amount of items would go through the belt, after those 3 rounds you had to reach a quota to move on to the next 3 rounds.
+                    To help with that, the player could spend another currency they get every round to buy conveyor tiles and abilities that help the player reach their quota.
+                    
+                    I started out with some arrows, as placeholder conveyorbelts, and some sprites. I created a logical grid, that would know about all of the conveyors and acts as a central manager for the game. The items would then get spawned at a spawner and land on the belt, where they would ask the grid, which conveyor tile am i currently on, and which direction is it pointing. The grid would give that information and then the item would move 1 grid unit in that direction, before asking again, until the item reached the sellpoint, where it would get sold and the player would get a certain amount of currency depending on different factors.
+                    I wanted the items to be the main thing i would focus on converting through DOTS, since there would be many of them. I also wanted them to hold some data that could be changed at runtime. The idea was to make more complicated entities, to more so match the entities in V Rising, by having more logic then just moving.
+                    I realised at this point that my setup for the DOTS conversion had taken too much of my given time, i had learned alot at this point. A way to make a shop system, a conveyor system and i had even learnt a few things about making the game look better via materials that fake depth, but none of it was DOTS, so at this point it was really about time to start the conversion.
+                    When I finally started converting the items to DOTS, I ran into a problem. The items were built around the existing grid and spawner, and relied on them for information about where to move and what to do. Simply converting the items into entities would mean losing access to parts of the system they depended on. I realised that converting individual objects wasn't enough; I also had to consider how they communicated with the rest of the game.
+
+                    I therefore changed my approach and rebuilt parts of the grid system to make its data accessible to ECS. Instead of relying on the original GameObject-based grid, I created a new system that translated the conveyor data into formats that ECS could work with, such as int2 for grid coordinates and float3 for directions and positions, rather than Unity's Vector2Int and Vector3 types.
+
+                    This gave me a way to connect the conveyor grid to the ECS implementation, but the items themselves still needed more work. Their movement and other functionality were closely tied to the original object-oriented setup, and I didn't have enough time to complete the conversion as I had originally planned. I explain the reasons for this in more detail in the introspection section.
+
+                    With the time I had left, I focused on getting a basic version of the conveyor simulation working with ECS and investigate its performance. I also wanted to explore DOTS in a setup that was designed for it from the beginning, rather than converted from an existing project. My method to learning something new didn't really work out with DOTS so i instead decided to create a separate demonstration with 6000 units, which I used to investigate the difference between DOTS and OOP. The DOTS setup was created with the help of 7 hour long Code Monkey tutorial. 
+                    Where 6000 units would move with physicsVelocity.linear to where the player clicked on the screen. To compare this i also made an OOP version that moves with as similiar methods as i could get, which was rigidbody.linearvelocity, this version only moves the units to the right, which was okay since getting the move direction had a neglible performance cost in both versions. I also made a similiar test but with closer to 12 thousand units, to test ECS VS ECS + JOBS + Burst. 
+                    With this DOTS practice, learning from the bottom up, i could also finish my conveyor test, even if it wasn't the full game i was planning to convert.
                 </p>
 
                 <figure class="report-figure">
@@ -209,17 +216,18 @@
                 <p class="placeholder-text">
                     Present your completed prototype, tutorial demo,
                     observations, and the results of your investigation.
-                    The end result was, not what i expected, i had two meaningfull experiments by the end, it was not the same experiment as i worked on from the beginning, but it gave me the knowledge i hope to learn, and left a few things up to interpretation.
-                    Firstly, the conveyor, it had 115 units and 104 items on it at the same time. With entities, this simulation ran at 40fps. I made a change to it so the item system didn't need to communicate with a grid gameobject, and instead just read the data that the grid held. this improved FPS to 170. I don't yet know how the same simulation would look with purely gameobjects, but i will have that data soon...
+                    The end result was, not what i expected, i had three meaningfull experiments by the end, it was not the same experiment as i worked on from the beginning, but it gave me the knowledge i had hoped to learn, and still left a few things up to interpretation.
+                    Firstly, the conveyor, it had 115 units and 104 items on it at the same time. With entities, this simulation ran at 40fps. I made a change to it so the item system didn't need to communicate with a grid gameobject, and instead just read the data that the grid held. this improved FPS to 170. 
                     When i added multithreading and burst, the result did not change, i was suprised by this result, it went against my expectations, and i don't know why it didn't benefit on an observable level from these systems, but it served as a very important lesson on DOTS, that there are many factors affecting every part of a game, my guess is that the single thread and compilation times were not the bottleneck, so even if it did make the CPU work more efficient, perchance it was not the CPU that held the fps back.
-                    I decided to create a second test, a demo based on Code Monkeys DOTS tutorial. It featured 10thousand units moving towards a single point. Every unit had a rigidbody component and used physics movement. The results looked like this:
+                    My second test was a comparison between 6k objects moving and 6k entities moving. In this test the goal was to get a good look at how much DOTS in general can affect performance, when used effeciently, compared to the object oriented approach.
+                    My third test featured 12 thousand units moving towards a single point. Every unit had a rigidbody component and used physics movement. The goal with this test was to get an idea of how much JOBS and Burst could contribute in an environment more suited for these techniques.
                 </p>
 
                 <h3>DOTS performance demonstration</h3>
 
                 <p>
                     In a separate scene based with approximately
-                    10,000 units.
+                    12,000 units.
                 </p>
 
                 <div class="performance-grid">
@@ -245,7 +253,7 @@
                 <p class="note">
                     These measurements describe this specific setup and
                     are widely different from the previous test. So it shows once again that there are so many factors going into games and their performance, DOTS can have massive benefits, or it does no difference. There are scenarios where it is a detrimental part of keeping the game running smoothly, but not always.
-                    My guess again is the bottlenecking, this time the CPU was the one that needed to pull the weight, and in this scenario with 10thousand units, the weight on the CPU was likely higher than on the GPU and Memory, therefore, impplementing Jobs, that lets you use more processor power, the processor could therefore do more and lowering the amount of time spent per frame, in theory anyways.
+                    My guess again is the bottlenecking, this time the CPU was the one that needed to pull the weight, and in this scenario with 12thousand units, the weight on the CPU was likely higher than on the GPU and Memory, therefore, impplementing Jobs, that lets you use more processor power, the processor could therefore do more and lowering the amount of time spent per frame, in theory anyways.
                     
                 </p>
 
