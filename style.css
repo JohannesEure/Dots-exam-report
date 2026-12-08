@@ -412,6 +412,16 @@ img {
     margin: 32px 0;
 }
 
+.report-figure img {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
 .media-placeholder {
     min-height: 220px;
     padding: 30px;
