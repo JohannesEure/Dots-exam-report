@@ -233,21 +233,97 @@
                 <span class="section-kicker">05 / RESULTS</span>
                 <h2>Results</h2>
 
-                <p class="placeholder-text">
-                    Present your completed prototype, tutorial demo,
-                    observations, and the results of your investigation.
-                    The end result was, not what i expected, i had three meaningfull experiments by the end, it was not the same experiment as i worked on from the beginning, but it gave me the knowledge i had hoped to learn, and still left a few things up to interpretation.
-                    Firstly, the conveyor, it had 115 units and 104 items on it at the same time. With entities, this simulation ran at 40fps. I made a change to it so the item system didn't need to communicate with a grid gameobject, and instead just read the data that the grid held. this improved FPS to 170. 
-                    When i added multithreading and burst, the result did not change, i was suprised by this result, it went against my expectations, and i don't know why it didn't benefit on an observable level from these systems, but it served as a very important lesson on DOTS, that there are many factors affecting every part of a game, my guess is that the single thread and compilation times were not the bottleneck, so even if it did make the CPU work more efficient, perchance it was not the CPU that held the fps back.
-                    My second test was a comparison between 6k objects moving and 6k entities moving. In this test the goal was to get a good look at how much DOTS in general can affect performance, when used effeciently, compared to the object oriented approach.
-                    My third test featured 12 thousand units moving towards a single point. Every unit had a rigidbody component and used physics movement. The goal with this test was to get an idea of how much JOBS and Burst could contribute in an environment more suited for these techniques.
+                <p>
+                    The end result was not what I expected. By the end, I had three
+                    meaningful experiments. They were not all part of the same
+                    experiment I had started with, but together they gave me the
+                    knowledge I had hoped to gain. They also left a few things open
+                    to interpretation, especially when it came to understanding
+                    exactly what caused the performance differences.
                 </p>
 
-                <h3>DOTS performance demonstration</h3>
+                <h3>Test 1: Conveyor simulation</h3>
 
                 <p>
-                    In a separate scene based with approximately
-                    12,000 units.
+                    My first test was the conveyor simulation, which had 115 conveyor
+                    tiles and 104 items at the same time. With the items running as
+                    entities, the simulation ran at approximately 40 FPS. I then
+                    changed the system so that the items no longer needed to
+                    communicate directly with a grid GameObject. Instead, the
+                    system could read the grid data directly, which improved the
+                    performance to approximately 170 FPS.
+                </p>
+
+                <p>
+                    When I added Jobs and Burst, the result did not change
+                    noticeably. I was surprised by this, since it went against my
+                    expectations. I cannot say for certain why these systems did
+                    not produce an observable improvement. One possibility is that
+                    the main limitation was not the work that Jobs and Burst were
+                    designed to improve. This experiment taught me that performance
+                    depends on many factors, and that using DOTS does not
+                    automatically mean that every part of a game will run faster.
+                </p>
+
+                <figure class="report-figure">
+                    <img src="images/conveyor-ecs.gif"
+                         alt="The conveyor simulation running with ECS">
+                    <figcaption>
+                        The conveyor simulation with ECS, containing 115 conveyor
+                        tiles and 104 items.
+                    </figcaption>
+                </figure>
+
+                <h3>Test 2: GameObjects versus entities</h3>
+
+                <p>
+                    My second test compared approximately 6,000 GameObjects with
+                    approximately 6,000 entities. The goal was to get a better idea
+                    of how much DOTS could affect performance compared with an
+                    object-oriented approach, when used in a suitable scenario.
+                </p>
+
+                <p>
+                    Both versions were designed to move a large number of units.
+                    However, the comparison was not perfectly equivalent: the DOTS
+                    units moved towards the position clicked by the player, while
+                    the GameObject units moved in a fixed direction. This meant
+                    that the test could provide an indication of the performance
+                    difference, but it was not a completely controlled comparison
+                    of the two approaches.
+                </p>
+
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <span class="meta-label">GAMEOBJECTS</span>
+                        <strong> [FPS] <small>FPS</small></strong>
+                        <span>Approximately 6,000 units</span>
+                    </div>
+
+                    <div class="performance-card">
+                        <span class="meta-label">DOTS / ECS</span>
+                        <strong> [FPS] <small>FPS</small></strong>
+                        <span>Approximately 6,000 entities</span>
+                    </div>
+                </div>
+
+                <figure class="report-figure">
+                    <img src="images/oop-vs-dots.gif"
+                         alt="Comparison of the GameObject and DOTS unit demonstrations">
+                    <figcaption>
+                        The separate demonstration used to compare GameObjects and
+                        entities at a similar unit count.
+                    </figcaption>
+                </figure>
+
+                <h3>Test 3: ECS, Jobs and Burst</h3>
+
+                <p>
+                    My third test used a separate scene with approximately 12,000
+                    units moving towards a single point. The entities used physics
+                    movement. The goal was to investigate how much Jobs and Burst
+                    could contribute in a scenario with a large amount of work that
+                    could benefit from these techniques.
                 </p>
 
                 <div class="performance-grid">
@@ -264,29 +340,62 @@
                     </div>
 
                     <div class="performance-card highlight-card">
-                        <span class="meta-label">JOBS + BURST</span>
+                        <span class="meta-label">ECS + JOBS + BURST</span>
                         <strong>~140 <small>FPS</small></strong>
                         <span>Both enabled</span>
                     </div>
                 </div>
 
-                <p class="note">
-                    These measurements describe this specific setup and
-                    are widely different from the previous test. So it shows once again that there are so many factors going into games and their performance, DOTS can have massive benefits, or it does no difference. There are scenarios where it is a detrimental part of keeping the game running smoothly, but not always.
-                    My guess again is the bottlenecking, this time the CPU was the one that needed to pull the weight, and in this scenario with 12thousand units, the weight on the CPU was likely higher than on the GPU and Memory, therefore, impplementing Jobs, that lets you use more processor power, the processor could therefore do more and lowering the amount of time spent per frame, in theory anyways.
-                    
+                <p>
+                    In this specific demonstration, enabling Jobs increased the
+                    performance from approximately 0.8 FPS to 3 FPS. Enabling Burst
+                    as well increased it to approximately 140 FPS. This is a
+                    substantial difference, but these measurements only describe
+                    this particular setup and should not be treated as a general
+                    performance guarantee for DOTS.
+                </p>
+
+                <p>
+                    My interpretation is that this test had a much heavier
+                    computational workload than the conveyor simulation, and that
+                    the way the work was processed made a larger difference.
+                    Jobs can distribute suitable work across CPU threads, while
+                    Burst can optimize compatible code. Together, they made a
+                    significant difference in this example. However, I did not
+                    isolate every possible performance bottleneck, so I cannot
+                    conclude that the CPU was definitively the limiting factor.
                 </p>
 
                 <figure class="report-figure">
-                    <div class="media-placeholder">
-                        <span>BENCHMARK SCREENSHOTS</span>
-                        <span>recorded FPS evidence here</span>
-                    </div>
+                    <img src="images/dots-benchmark.png"
+                         alt="Performance evidence from the ECS, Jobs and Burst test">
                     <figcaption>
-                        Comparison of the three configurations with
-                        approximately 10,000 units.
+                        Performance measurements from the demonstration with
+                        approximately 12,000 units.
                     </figcaption>
                 </figure>
+
+                <h3>Overall observations</h3>
+
+                <p>
+                    These three tests showed me different aspects of DOTS. The
+                    conveyor simulation showed that how systems access and
+                    communicate data can have a major impact on performance. The
+                    second test gave me a way to investigate GameObjects and ECS
+                    side by side, although the two implementations were not
+                    identical. The third showed that Jobs and Burst can provide
+                    substantial improvements when the workload and implementation
+                    benefit from them.
+                </p>
+
+                <p>
+                    Overall, I learned that there is no single result that explains
+                    DOTS performance in every situation. The amount of work, how
+                    data is accessed, how systems are structured, and whether work
+                    can be processed efficiently all matter. DOTS can provide
+                    significant performance benefits, but those benefits depend on
+                    how it is used.
+                </p>
             </section>
 
             <section class="report-section" id="reflektion">
