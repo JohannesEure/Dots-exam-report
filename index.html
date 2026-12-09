@@ -93,14 +93,20 @@
                 <h2>Introduction</h2>
 
                 <p class="placeholder-text">
-                    My favorite genre in gaming has always been the RPG genre, they are the largest, prettiest and most immersive kind of games.
-                    To me, playing games of other genres, was fun, but after i stopped playing, it was in the past. RPGs were different, playing Minecraft as a kid, it never left my thoughts, when i didn't play i would often talk about the game with my friend, i would think about the game when i was supposed to be doing my homework,
-                    and sometimes, i would even dream about the game. It was not only Minecraft, i didn't know what the RPG genre was back then, but when i learned about it, i realised that all of my favorite games were of that genre. 
-                    Last year, i played V Rising, it had a big open world, with an incredible amount of objects that responded to the player, almost every tree and every stone could be destroyed, there could be 20 enemies on my monitor at once, and the game looked beautiful.
-                    I felt more immersed than ever while playing it, i almost couldn't believe how fast time moved while i was playing this game, how much fun i was having and i didn't fully understand why, because i wasn't obvious to me at the time, that having that many interactable objects in such a big world was a difficult thing to create.
-                    A game like this should have made my computer feel dizzy, and yet i always had around 130 frames, but more than that, i don't remember the game ever once stutter. I wanted to know how Stunlock Studios, the studio behind V Rising, could create such a big and beautiful world that felt seamless.
-                    That is why i decided to do some research, and i found out that Stunlock took performance very seriously, they took advantage of many techniques to optimise their game, most of them i still don't know much about, like precompiling shaders, and lowering draw calls.
-                    I had 2 months to learn more about their optimisation, so i couldn't deep dive into every technique they used, so i chose to go for their most integral one, Unity DOTS. I chose to investigate Unity DOTS because I wanted to understand how data-oriented programming could help a game handle large numbers of entities, and whether it could help explain some of the performance challenges involved in creating a game like V Rising.
+                    <p>
+                        My favorite genre in gaming has always been the RPG genre, they are the largest, prettiest and most immersive kind of games.
+                        To me, playing games of other genres, was fun, but after i stopped playing, it was in the past. RPGs were different, playing Minecraft as a kid, it never left my thoughts, when i didn't play i would often talk about the game with my friend, i would think about the game when i was supposed to be doing my homework,
+                        and sometimes, i would even dream about the game. It was not only Minecraft, i didn't know what the RPG genre was back then, but when i learned about it, i realised that all of my favorite games were of that genre. 
+                    </p>
+
+                    <p>
+                        Last year, i played V Rising, it had a big open world, with an incredible amount of objects that responded to the player, almost every tree and every stone could be destroyed, there could be 20 enemies on my monitor at once, and the game looked beautiful.
+                        I felt more immersed than ever while playing it, i almost couldn't believe how fast time moved while i was playing this game, how much fun i was having and i didn't fully understand why, because i wasn't obvious to me at the time, that having that many interactable objects in such a big world was a difficult thing to create.
+                        A game like this should have made my computer feel dizzy, and yet i always had around 130 frames, but more than that, i don't remember the game ever once stutter. I wanted to know how Stunlock Studios, the studio behind V Rising, could create such a big and beautiful world that felt seamless.
+                        That is why i decided to do some research, and i found out that Stunlock took performance very seriously, they took advantage of many techniques to optimise their game, most of them i still don't know much about, like precompiling shaders, and lowering draw calls.
+                        I had 2 months to learn more about their optimisation, so i couldn't deep dive into every technique they used, so i chose to go for their most integral one, Unity DOTS. I chose to investigate Unity DOTS because I wanted to understand how data-oriented programming could help a game handle large numbers of entities, and whether it could help explain some of the performance challenges involved in creating a game like V Rising.
+                        <figure class="report-figure"><img src="images/VRising.png" alt="V Rising"></figure>
+                    </p>
                 </p>
 
                 <p class="placeholder-text">
@@ -137,27 +143,33 @@
                 <h2>Research</h2>
 
                 <p class="placeholder-text">
-                     DOTS stands for Data-Oriented Technology Stack. It includes several technologies, with ECS, the Job System and the Burst Compiler being three important parts of the approach.
+                    <p>
+                         DOTS stands for Data-Oriented Technology Stack. It includes several technologies, with ECS, the Job System and the Burst Compiler being three important parts of the approach.
 
-                    ECS stands for Entity Component System. Instead of organising game objects around objects that contain both data and behaviour, ECS separates entities, components and systems. An entity is an identifier, components hold data, and systems process that data. Systems use queries to find entities that have the required components, allowing the same logic to be applied to many entities.
+                        ECS stands for Entity Component System. Instead of organising game objects around objects that contain both data and behaviour, ECS separates entities, components and systems. An entity is an identifier, components hold data, and systems process that data. Systems use queries to find entities that have the required components, allowing the same logic to be applied to many entities.
 
-                    The Job System allows work to be scheduled for execution across CPU threads. ECS systems can schedule jobs that process entity data in parallel, allowing suitable workloads to make use of multiple CPU cores. Multithreading is possible without the Job System as well, but Unity's Job System provides safety mechanisms and restrictions that help prevent common problems associated with concurrent access to data. Jobs generally operate on unmanaged data and supported native containers rather than arbitrary managed objects.
+                        The Job System allows work to be scheduled for execution across CPU threads. ECS systems can schedule jobs that process entity data in parallel, allowing suitable workloads to make use of multiple CPU cores. Multithreading is possible without the Job System as well, but Unity's Job System provides safety mechanisms and restrictions that help prevent common problems associated with concurrent access to data. Jobs generally operate on unmanaged data and supported native containers rather than arbitrary managed objects.
 
-                    ECS also organises component data into chunks based on the entities' component layouts, with data for each component type stored contiguously within a chunk. This can improve cache efficiency when processing many entities with similar component layouts. Combined with parallel jobs, this can make large-scale data processing more efficient.
+                        ECS also organises component data into chunks based on the entities' component layouts, with data for each component type stored contiguously within a chunk. This can improve cache efficiency when processing many entities with similar component layouts. Combined with parallel jobs, this can make large-scale data processing more efficient.
 
-                    The Burst Compiler complements this approach by compiling compatible C# code into highly optimised native machine code. It can improve the performance of suitable workloads, although the actual gains depend on the code and the task being performed.
+                        The Burst Compiler complements this approach by compiling compatible C# code into highly optimised native machine code. It can improve the performance of suitable workloads, although the actual gains depend on the code and the task being performed.
+                    </p>
 
-                    V Rising used ECS for most parts of their game, every enemy and every object the player could interact with, which was mostly destructable objects. They did this, while keeping some other part as normal monobehaviour gameobjects, a general rule i found looking at what was DOTS and what wasn't in their architecture, was looking at the server, if the server needed to update it, like for example a tree getting destroyed, then that tree was an entity, while stuff like UI could remain gameobjects.
+                    <p>
+                        V Rising used ECS for most parts of their game, every enemy and every object the player could interact with, which was mostly destructable objects. They did this, while keeping some other part as normal monobehaviour gameobjects, a general rule i found looking at what was DOTS and what wasn't in their architecture, was looking at the server, if the server needed to update it, like for example a tree getting destroyed, then that tree was an entity, while stuff like UI could remain gameobjects.
 
-                    In an interview between Unity Developers and two Stunlock Studios programmers, that you can find on Unity's webpage. The two programmers, Rasmus Höök and Fredrik Haraldsson, explained how their DOTS workflow was impacted by the technology being experimental. They chose to work with the DOTS source code themselves, fixing bugs, making futher optimisation and changing the physics system, making their version of Unity DOTS, a bit different then the version publicly available.
+                        In an interview between Unity Developers and two Stunlock Studios programmers, that you can find on Unity's webpage. The two programmers, Rasmus Höök and Fredrik Haraldsson, explained how their DOTS workflow was impacted by the technology being experimental. They chose to work with the DOTS source code themselves, fixing bugs, making futher optimisation and changing the physics system, making their version of Unity DOTS, a bit different then the version publicly available.
 
-                    On the interview website, it is stated that V Rising "Streamed and rendered more than 160,000 interactable objects in real-time" this number is very intriguing, being the highest number in the list of V Rising acomplishments on this website, with other numbers being lumped together in one bullet point "Managed 21,000 baked prefabs, 450 baked subscenes, 1,600 ECS systems, and 2,700 particle systems". 
+                        On the interview website, it is stated that V Rising "Streamed and rendered more than 160,000 interactable objects in real-time" this number is very intriguing, being the highest number in the list of V Rising acomplishments on this website, with other numbers being lumped together in one bullet point "Managed 21,000 baked prefabs, 450 baked subscenes, 1,600 ECS systems, and 2,700 particle systems". 
 
-                    This comparison puts a huge emphasis on the 160,000 number, and upon further investigation, if using this number to get a metric on DOTS capabilities, and answering the question of how V Rising handles many entities using DOTS, then this number is not a good representation. DOTS is in theory one of the main reasons why V Rising can have that many entities, but they used a lot of other techniques as well.
+                        This comparison puts a huge emphasis on the 160,000 number, and upon further investigation, if using this number to get a metric on DOTS capabilities, and answering the question of how V Rising handles many entities using DOTS, then this number is not a good representation. DOTS is in theory one of the main reasons why V Rising can have that many entities, but they used a lot of other techniques as well.
 
-                    V Rising is capable of handling 160,000 interactable gameobjects in real time, but the ability to render them in real-time is a simplification. They don't render them all at the same time, but instead uses subscenes, SubScenes allow entity content to be baked and loaded separately, making it possible to load and unload different parts of the world as needed, this is how V Rising only renders what is near the player, by loading and unloading subscenes. This works great with the perspective of the player, since V Rising uses a semi top down third person view, meaning that the camera is always showing the environment from above, that way, the player can normally not see the entities being loaded. 
+                        V Rising is capable of handling 160,000 interactable gameobjects in real time, but the ability to render them in real-time is a simplification. They don't render them all at the same time, but instead uses subscenes, SubScenes allow entity content to be baked and loaded separately, making it possible to load and unload different parts of the world as needed, this is how V Rising only renders what is near the player, by loading and unloading subscenes. This works great with the perspective of the player, since V Rising uses a semi top down third person view, meaning that the camera is always showing the environment from above, that way, the player can normally not see the entities being loaded. 
 
-                    In cases where the player can see further away, through changing the perspective, or using the different beast transformations in the game, they use the HDRP volumetric fog to hide far away unloaded objects.
+                        In cases where the player can see further away, through changing the perspective, or using the different beast transformations in the game, they use the HDRP volumetric fog to hide far away unloaded objects.
+                    
+                    <figure class="report-figure"><img src="images/DOTSGraph.png" alt="DOTS Graph"></figure>
+                    </p>
                 </p>
 
                 <div class="info-card">
@@ -372,14 +384,17 @@
                     conclude that the CPU was definitively the limiting factor.
                 </p>
 
-                <figure class="report-figure">
-                    <img src="images/dots-benchmark.png"
-                         alt="Performance evidence from the ECS, Jobs and Burst test">
-                    <figcaption>
-                        Performance measurements from the demonstration with
-                        approximately 12,000 units.
-                    </figcaption>
-                </figure>
+                <div class="comparison-grid">
+                    <figure class="report-figure">
+                        <img src="images/12kECS.gif" alt="Before">
+                        <figcaption>12,000 units with ECS (Jobs and Burst disabled)</figcaption>
+                    </figure>
+
+                    <figure class="report-figure">
+                        <img src="images/12kECSJOBSBURST.gif" alt="After">
+                        <figcaption>12,000 units (ECS + Jobs + Burst)</figcaption>
+                    </figure>
+                </div>
 
                 <h3>Overall observations</h3>
 
